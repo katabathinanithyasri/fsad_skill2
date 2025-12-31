@@ -66,4 +66,101 @@ public class ProductDAO {
         tx.commit();
         session.close();
     }
+
+    // TASK 3a: SORT BY PRICE ASC
+    public List<Product> getProductsByPriceAsc() {
+        Session session = HibernateUtil.getSessionFactory().openSession();
+
+        List<Product> list =
+                session.createQuery(
+                        "from Product p order by p.price asc",
+                        Product.class
+                ).list();
+
+        session.close();
+        return list;
+    }
+
+    // TASK 3b: SORT BY PRICE DESC
+    public List<Product> getProductsByPriceDesc() {
+        Session session = HibernateUtil.getSessionFactory().openSession();
+
+        List<Product> list =
+                session.createQuery(
+                        "from Product p order by p.price desc",
+                        Product.class
+                ).list();
+
+        session.close();
+        return list;
+    }
+
+    // TASK 5: PAGINATION
+    public List<Product> getProductsWithPagination(int start, int size) {
+        Session session = HibernateUtil.getSessionFactory().openSession();
+
+        List<Product> list =
+                session.createQuery("from Product", Product.class)
+                        .setFirstResult(start)
+                        .setMaxResults(size)
+                        .list();
+
+        session.close();
+        return list;
+    }
+
+    // TASK 6a: COUNT TOTAL PRODUCTS
+    public long countTotalProducts() {
+        Session session = HibernateUtil.getSessionFactory().openSession();
+
+        long count =
+                session.createQuery(
+                        "select count(p) from Product p",
+                        Long.class
+                ).uniqueResult();
+
+        session.close();
+        return count;
+    }
+
+    // TASK 6b: COUNT PRODUCTS WHERE QUANTITY > 0
+    public long countProductsWithQuantity() {
+        Session session = HibernateUtil.getSessionFactory().openSession();
+
+        long count =
+                session.createQuery(
+                        "select count(p) from Product p where p.quantity > 0",
+                        Long.class
+                ).uniqueResult();
+
+        session.close();
+        return count;
+    }
+
+    // TASK 6c: COUNT PRODUCTS GROUPED BY DESCRIPTION
+    public List<Object[]> countProductsGroupedByDescription() {
+        Session session = HibernateUtil.getSessionFactory().openSession();
+
+        List<Object[]> list =
+                session.createQuery(
+                        "select p.description, count(p) from Product p group by p.description"
+                ).list();
+
+        session.close();
+        return list;
+    }
+
+    // TASK 6d: MIN AND MAX PRICE
+    public Object[] getMinAndMaxPrice() {
+        Session session = HibernateUtil.getSessionFactory().openSession();
+
+        Object[] result =
+                session.createQuery(
+                        "select min(p.price), max(p.price) from Product p",
+                        Object[].class
+                ).uniqueResult();
+
+        session.close();
+        return result;
+    }
 }

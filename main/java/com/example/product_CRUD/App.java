@@ -38,7 +38,6 @@ public class App {
         p5.setPrice(18000);
         p5.setQuantity(5);
 
-        // Save products
         dao.saveProduct(p1);
         dao.saveProduct(p2);
         dao.saveProduct(p3);
@@ -46,7 +45,7 @@ public class App {
         dao.saveProduct(p5);
 
         // READ ALL PRODUCTS
-        System.out.println("---- ALL PRODUCTS ----");
+        System.out.println("\n---- ALL PRODUCTS ----");
         List<Product> list = dao.getAllProducts();
         for (Product p : list) {
             System.out.println(
@@ -58,22 +57,40 @@ public class App {
             );
         }
 
-        // READ PRODUCT BY ID
-        System.out.println("\n---- PRODUCT WITH ID 1 ----");
-        Product product = dao.getProductById(1);
-        if (product != null) {
-            System.out.println(
-                    product.getId() + " " +
-                    product.getName() + " " +
-                    product.getPrice()
-            );
+        // TASK 3: SORT BY PRICE
+        System.out.println("\n---- PRICE ASCENDING ----");
+        for (Product p : dao.getProductsByPriceAsc()) {
+            System.out.println(p.getName() + " " + p.getPrice());
         }
 
-        // UPDATE PRODUCT ID 1
-        dao.updateProduct(1, 52000, 8);
+        System.out.println("\n---- PRICE DESCENDING ----");
+        for (Product p : dao.getProductsByPriceDesc()) {
+            System.out.println(p.getName() + " " + p.getPrice());
+        }
 
-        // DELETE PRODUCT ID 2
-        dao.deleteProduct(2);
+        // TASK 5: PAGINATION
+        System.out.println("\n---- FIRST 3 PRODUCTS ----");
+        for (Product p : dao.getProductsWithPagination(0, 3)) {
+            System.out.println(p.getName());
+        }
+
+        System.out.println("\n---- NEXT 3 PRODUCTS ----");
+        for (Product p : dao.getProductsWithPagination(3, 3)) {
+            System.out.println(p.getName());
+        }
+
+        // TASK 6: AGGREGATE FUNCTIONS
+        System.out.println("\nTotal products: " + dao.countTotalProducts());
+        System.out.println("Products with quantity > 0: " + dao.countProductsWithQuantity());
+
+        System.out.println("\n---- GROUP BY DESCRIPTION ----");
+        for (Object[] obj : dao.countProductsGroupedByDescription()) {
+            System.out.println(obj[0] + " : " + obj[1]);
+        }
+
+        Object[] minMax = dao.getMinAndMaxPrice();
+        System.out.println("\nMinimum Price: " + minMax[0]);
+        System.out.println("Maximum Price: " + minMax[1]);
 
         System.out.println("\nOperation completed");
     }
